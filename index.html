@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Member Information | NSBM Sports Council</title>
+  <link rel="icon" type="image/png" href="sports-council-logo.png" />
+  <meta name="description" content="Official member registration form for NSBM Green University Sports Council. Submit your details to register as a Sports Council member." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Mesh gradient blobs -->
+  <div class="bg-mesh" aria-hidden="true">
+    <div class="mesh-blob blob-1"></div>
+    <div class="mesh-blob blob-2"></div>
+    <div class="mesh-blob blob-3"></div>
+  </div>
+
+  <!-- Crystal sparkle overlay -->
+  <div class="crystal-layer" aria-hidden="true">
+    <div class="crystal-shard s1"></div>
+    <div class="crystal-shard s2"></div>
+    <div class="crystal-shard s3"></div>
+    <div class="crystal-shard s4"></div>
+    <div class="crystal-shard s5"></div>
+    <div class="crystal-shard s6"></div>
+    <div class="crystal-shard s7"></div>
+    <div class="crystal-shard s8"></div>
+    <div class="sparkle sp1"></div>
+    <div class="sparkle sp2"></div>
+    <div class="sparkle sp3"></div>
+    <div class="sparkle sp4"></div>
+    <div class="sparkle sp5"></div>
+    <div class="sparkle sp6"></div>
+  </div>
+
+  <div class="page-wrapper">
+
+    <!-- ===== HEADER ===== -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="logo-area">
+          <!-- Logo pill: white bg so both images show correctly -->
+          <div class="logo-pill">
+            <img
+              src="nsbm-logo.png"
+              alt="NSBM Green University Town"
+              class="logo-nsbm"
+            />
+            <div class="logo-separator" aria-hidden="true"></div>
+            <img
+              src="sports-council-logo.png"
+              alt="NSBM Sports Council"
+              class="logo-sc"
+            />
+          </div>
+          <span class="logo-council-label">Sports Council</span>
+        </div>
+        <div class="header-badge">
+          <span class="badge-dot" aria-hidden="true"></span>
+          Member Information Form
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero-section" aria-label="Page introduction">
+      <div class="hero-content">
+        <!-- Crystal ring around hero logo -->
+        <div class="hero-logo-wrap">
+          <div class="crystal-ring r1" aria-hidden="true"></div>
+          <div class="crystal-ring r2" aria-hidden="true"></div>
+          <div class="logo-circle">
+            <img src="sports-council-logo.png" alt="NSBM Sports Council" class="hero-sc-logo" />
+          </div>
+        </div>
+        <div class="hero-tag">📄 Member Information Form</div>
+        <h1 class="hero-title">Sports Council <span class="hero-accent">Member Details</span></h1>
+        <p class="hero-subtitle">
+          Please fill in your details accurately. This information is collected
+          to maintain our official Sports Council member records.
+        </p>
+        <div class="hero-divider" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <!-- ===== FORM SECTION ===== -->
+    <main class="form-section" id="registration-form-section">
+      <div class="form-card" role="main">
+
+        <div class="form-card-header">
+          <div class="form-step-indicator" aria-label="Single step form">
+            <div class="step active" aria-current="step">
+              <span class="step-num">1</span>
+              <span class="step-lbl">Personal Info</span>
+            </div>
+          </div>
+          <h2 class="form-card-title">Member Information</h2>
+          <p class="form-card-subtitle">Please provide accurate details. All fields marked with <span class="required-star" aria-label="required">*</span> are mandatory.</p>
+        </div>
+
+        <form id="registrationForm" novalidate autocomplete="on">
+
+          <!-- Row 1: Full Name -->
+          <div class="form-group" id="group-fullName">
+            <label class="form-label" for="fullName">
+              <span class="label-icon" aria-hidden="true">👤</span>
+              Full Name <span class="required-star" aria-hidden="true">*</span>
+            </label>
+            <div class="input-wrapper">
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                class="form-input"
+                placeholder="e.g. Kavindu Perera"
+                autocomplete="name"
+                required
+                aria-required="true"
+                aria-describedby="fullName-error"
+              />
+              <span class="input-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </span>
+            </div>
+            <span class="field-error" id="fullName-error" role="alert" aria-live="polite"></span>
+          </div>
+
+          <!-- Row 2: Batch + Degree -->
+          <div class="form-row">
+            <div class="form-group" id="group-batch">
+              <label class="form-label" for="batch">
+                <span class="label-icon" aria-hidden="true">🎓</span>
+                Batch <span class="required-star" aria-hidden="true">*</span>
+              </label>
+              <div class="input-wrapper">
+                <input
+                  type="text"
+                  id="batch"
+                  name="batch"
+                  class="form-input"
+                  placeholder="e.g. 2022, 2023, 2024..."
+                  required
+                  aria-required="true"
+                  aria-describedby="batch-error"
+                  maxlength="10"
+                />
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                </span>
+              </div>
+              <span class="field-error" id="batch-error" role="alert" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group" id="group-degree">
+              <label class="form-label" for="degree">
+                <span class="label-icon" aria-hidden="true">📚</span>
+                Degree <span class="required-star" aria-hidden="true">*</span>
+              </label>
+              <div class="input-wrapper">
+                <select id="degree" name="degree" class="form-input form-select" required aria-required="true" aria-describedby="degree-error">
+                  <option value="" disabled selected>Select your degree</option>
+                  <optgroup label="── Faculty of Computing · UGC Approved ──">
+                    <option value="BSc (Hons) in Computer Science [NSBM]">BSc (Hons) in Computer Science</option>
+                    <option value="BSc (Hons) in Software Engineering [NSBM]">BSc (Hons) in Software Engineering</option>
+                    <option value="BSc (Hons) in Computer Networks [NSBM]">BSc (Hons) in Computer Networks</option>
+                    <option value="BSc (Hons) in Data Science [NSBM]">BSc (Hons) in Data Science</option>
+                    <option value="BSc in Management Information Systems (Special)">BSc in Management Information Systems (Special)</option>
+                  </optgroup>
+                  <optgroup label="── Faculty of Computing · Plymouth University (UK) ──">
+                    <option value="BSc (Hons) Computer Science [Plymouth]">BSc (Hons) Computer Science</option>
+                    <option value="BSc (Hons) Software Engineering [Plymouth]">BSc (Hons) Software Engineering</option>
+                    <option value="BSc (Hons) Computer Networks [Plymouth]">BSc (Hons) Computer Networks</option>
+                    <option value="BSc (Hons) Computer Security">BSc (Hons) Computer Security</option>
+                    <option value="BSc (Hons) Data Science [Plymouth]">BSc (Hons) Data Science</option>
+                    <option value="BSc (Hons) Technology Management">BSc (Hons) Technology Management</option>
+                    <option value="BSc (Hons) Artificial Intelligence">BSc (Hons) Artificial Intelligence</option>
+                  </optgroup>
+                  <optgroup label="── Faculty of Computing · Victoria University (AUS) ──">
+                    <option value="Bachelor of IT (Major in Cyber Security)">Bachelor of Information Technology (Major in Cyber Security)</option>
+                  </optgroup>
+                  <optgroup label="── Faculty of Business · UGC Approved ──">
+                    <option value="BM (Hons) Business Analytics">Bachelor of Management (Hons) in Business Analytics</option>
+                    <option value="BM (Hons) Business Economics">Bachelor of Management (Hons) in Business Economics</option>
+                    <option value="BM (Hons) Accounting and Finance [NSBM]">BM (Hons) in Accounting and Finance</option>
+                    <option value="BM (Hons) Marketing Management [NSBM]">BM (Hons) in Marketing Management</option>
+                    <option value="BMgtHons International Business">BMgtHons (International Business)</option>
+                    <option value="BSc Business Management (HRM) Special">BSc in Business Management (Human Resource Management) (Special)</option>
+                    <option value="BSc Business Management (Logistics) Special">BSc in Business Management (Logistics Management) (Special)</option>
+                    <option value="BSc Business Management (Project Mgmt) Special">BSc in Business Management (Project Management) (Special)</option>
+                    <option value="BSc Business Management (Industrial Mgmt) Special">BSc in Business Management (Industrial Management) (Special)</option>
+                    <option value="BBM (Hons) Tourism Hospitality &amp; Events">BBM (Hons) Tourism, Hospitality &amp; Events</option>
+                    <option value="BA in Business Communication [NSBM]">BA in Business Communication</option>
+                    <option value="BSc in Multimedia">BSc in Multimedia</option>
+                    <option value="Bachelor of Laws (Hons)">Bachelor of Laws (Honours)</option>
+                    <option value="BM (Hons) Law and Business Studies">BM (Hons) in Law and Business Studies</option>
+                    <option value="BM (Hons) Law and International Trade">BM (Hons) in Law and International Trade</option>
+                    <option value="BM (Hons) Law and E-Commerce">BM (Hons) in Law and E-Commerce</option>
+                  </optgroup>
+                  <optgroup label="── Faculty of Business · Plymouth University (UK) ──">
+                    <option value="BSc (Hons) Accounting and Finance [Plymouth]">BSc (Hons) Accounting and Finance</option>
+                    <option value="BSc (Hons) Marketing Management [Plymouth]">BSc (Hons) Marketing Management</option>
+                    <option value="BSc (Hons) International Management and Business">BSc (Hons) International Management and Business</option>
+                    <option value="BSc (Hons) Operations and Logistics Management">BSc (Hons) Operations and Logistics Management</option>
+                    <option value="BSc (Hons) Events Tourism and Hospitality Management">BSc (Hons) Events, Tourism and Hospitality Management</option>
+                    <option value="BSc (Hons) Business Communication [Plymouth]">BSc (Hons) Business Communication</option>
+                    <option value="LLB (Hons) Law [Plymouth]">LLB (Hons) Law</option>
+                  </optgroup>
+                  <optgroup label="── Faculty of Business · Victoria University (AUS) ──">
+                    <option value="Bachelor of Business: Management &amp; Supply Chain">Bachelor of Business: Management and Innovation &amp; Supply Chain and Logistics Management</option>
+                    <option value="Bachelor of Business: Banking &amp; Financial Risk">Bachelor of Business: Double Major in Banking and Finance &amp; Financial Risk Management</option>
+                  </optgroup>
+                  <optgroup label="── Faculty of Business · Other Affiliations ──">
+                    <option value="BSBA American University USA">Bachelor of Science in Business Administration (BSBA) – American University (USA)</option>
+                    <option value="Bachelor of Business Southern Cross University">Bachelor of Business – Southern Cross University (Australia)</option>
+                  </optgroup>
+                  <optgroup label="── Faculty of Engineering &amp; Design · UGC Approved ──">
+                    <option value="BScEng (Hons) Mechatronic Engineering">BScEng (Hons) Mechatronic Engineering</option>
+                    <option value="BScEng (Hons) Electrical and Electronic Engineering">BScEng (Hons) Electrical and Electronic Engineering</option>
+                    <option value="BScEng (Hons) Computer Engineering">BScEng (Hons) Computer Engineering</option>
+                    <option value="Bachelor of Interior Design [NSBM]">Bachelor of Interior Design</option>
+                  </optgroup>
+                  <optgroup label="── Faculty of Engineering &amp; Design · Plymouth University (UK) ──">
+                    <option value="BEng (Hons) Civil and Structural Engineering">BEng (Hons) Civil and Structural Engineering</option>
+                    <option value="BEng (Hons) Mechanical and Mechatronics">BEng (Hons) Mechanical and Mechatronics</option>
+                    <option value="BEng (Hons) Robotics and Automation Engineering">BEng (Hons) Robotics and Automation Engineering</option>
+                    <option value="BEng (Hons) Electronic and Computer Engineering">BEng (Hons) Electronic and Computer Engineering</option>
+                    <option value="BEng (Hons) Electrical Electronics and Communication Engineering">BEng (Hons) Electrical, Electronics, and Communication Engineering</option>
+                    <option value="BEng (Hons) Automotive Engineering">BEng (Hons) Automotive Engineering</option>
+                    <option value="BEng (Hons) Naval Architecture and Marine Engineering">BEng (Hons) Naval Architecture and Marine Engineering</option>
+                    <option value="BSc (Hons) Quantity Surveying">BSc (Hons) Quantity Surveying</option>
+                    <option value="BSc (Hons) Quantity Surveying Top-Up">BSc (Hons) Quantity Surveying (Top-Up Degree)</option>
+                    <option value="BA (Hons) Interior Design [Plymouth]">BA (Hons) in Interior Design</option>
+                  </optgroup>
+                  <optgroup label="── Faculty of Science · UGC Approved ──">
+                    <option value="BSc (Hons) Biomedical Science [NSBM]">BSc (Hons) in Biomedical Science</option>
+                    <option value="BSc (Hons) Pharmaceutical Science">BSc (Hons) in Pharmaceutical Science</option>
+                    <option value="BSc (Hons) Nutrition and Health">BSc (Hons) Nutrition and Health</option>
+                  </optgroup>
+                  <optgroup label="── Faculty of Science · Plymouth University (UK) ──">
+                    <option value="BSc (Hons) Biomedical Science [Plymouth]">BSc (Hons) Biomedical Science</option>
+                    <option value="BSc (Hons) Psychology">BSc (Hons) Psychology</option>
+                    <option value="BSc (Hons) Nursing">BSc (Hons) Nursing</option>
+                    <option value="BSc (Hons) Nursing Top-Up">BSc (Hons) Nursing (Top-Up)</option>
+                  </optgroup>
+                </select>
+                <span class="input-icon select-arrow" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                </span>
+              </div>
+              <span class="field-error" id="degree-error" role="alert" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <!-- Row 3: Date of Birth + Position -->
+          <div class="form-row">
+            <div class="form-group" id="group-dateOfBirth">
+              <label class="form-label" for="dobDisplay">
+                <span class="label-icon" aria-hidden="true">📅</span>
+                Date of Birth <span class="required-star" aria-hidden="true">*</span>
+              </label>
+              <!-- Hidden real value sent to Firebase -->
+              <input type="hidden" id="dateOfBirth" name="dateOfBirth" />
+              <!-- Custom calendar trigger -->
+              <div class="input-wrapper dob-wrapper" id="dobWrapper">
+                <input
+                  type="text"
+                  id="dobDisplay"
+                  class="form-input dob-trigger"
+                  placeholder="Select your date of birth"
+                  readonly
+                  aria-haspopup="true"
+                  aria-expanded="false"
+                  aria-controls="dobCalendar"
+                  aria-describedby="dob-error"
+                  autocomplete="off"
+                />
+                <span class="input-icon dob-cal-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </span>
+                <!-- Calendar Popup -->
+                <div class="dob-calendar" id="dobCalendar" role="dialog" aria-label="Date picker" aria-hidden="true">
+                  <div class="cal-header">
+                    <button type="button" class="cal-nav" id="calPrevMonth" aria-label="Previous month">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+                    </button>
+                    <div class="cal-header-center">
+                      <button type="button" class="cal-month-btn" id="calMonthBtn" aria-label="Select month"></button>
+                      <button type="button" class="cal-year-btn" id="calYearBtn" aria-label="Select year"></button>
+                    </div>
+                    <button type="button" class="cal-nav" id="calNextMonth" aria-label="Next month">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+                  </div>
+                  <!-- Month picker overlay -->
+                  <div class="cal-month-picker" id="calMonthPicker" aria-hidden="true"></div>
+                  <!-- Year picker overlay -->
+                  <div class="cal-year-picker" id="calYearPicker" aria-hidden="true"></div>
+                  <!-- Day grid -->
+                  <div class="cal-weekdays" aria-hidden="true">
+                    <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                  </div>
+                  <div class="cal-grid" id="calGrid" role="grid" aria-label="Calendar days"></div>
+                  <div class="cal-footer">
+                    <button type="button" class="cal-today-btn" id="calToday">Today</button>
+                    <button type="button" class="cal-clear-btn" id="calClear">Clear</button>
+                  </div>
+                </div>
+              </div>
+              <span class="field-error" id="dob-error" role="alert" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group" id="group-position">
+              <label class="form-label" for="position">
+                <span class="label-icon" aria-hidden="true">🏅</span>
+                Sports Council Position <span class="required-star" aria-hidden="true">*</span>
+              </label>
+              <div class="input-wrapper">
+                <input
+                  type="text"
+                  id="position"
+                  name="position"
+                  class="form-input"
+                  placeholder="e.g. President, Secretary, Captain..."
+                  required
+                  aria-required="true"
+                  aria-describedby="position-error"
+                  autocomplete="organization-title"
+                />
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/><polyline points="15 3 18 6 22 2"/></svg>
+                </span>
+              </div>
+              <span class="field-error" id="position-error" role="alert" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <!-- Row 4: Current Address -->
+          <div class="form-group" id="group-address">
+            <label class="form-label" for="address">
+              <span class="label-icon" aria-hidden="true">📍</span>
+              Current Address <span class="required-star" aria-hidden="true">*</span>
+            </label>
+            <div class="input-wrapper textarea-wrapper">
+              <textarea
+                id="address"
+                name="address"
+                class="form-input form-textarea"
+                placeholder="Enter your full current address..."
+                rows="3"
+                required
+                aria-required="true"
+                aria-describedby="address-error"
+                autocomplete="street-address"
+              ></textarea>
+              <span class="input-icon textarea-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+            </div>
+            <span class="field-error" id="address-error" role="alert" aria-live="polite"></span>
+          </div>
+
+          <!-- Privacy Notice -->
+          <div class="privacy-notice" role="note">
+            <span class="notice-icon" aria-hidden="true">🔒</span>
+            <p>Your information is stored securely and will only be used for official NSBM Sports Council record-keeping purposes. We respect your privacy.</p>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" id="submitBtn" class="submit-btn" aria-label="Submit registration form">
+            <span class="btn-content">
+              <span class="btn-icon" aria-hidden="true">✨</span>
+              <span class="btn-text">Submit Registration</span>
+            </span>
+            <span class="btn-loader" aria-hidden="true">
+              <svg class="spinner" viewBox="0 0 50 50">
+                <circle cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
+              </svg>
+              Submitting...
+            </span>
+          </button>
+
+        </form>
+      </div>
+
+      <!-- ===== SUCCESS MESSAGE ===== -->
+      <div class="success-card" id="successCard" role="alert" aria-live="assertive" aria-hidden="true">
+        <div class="success-icon-wrap" aria-hidden="true">
+          <svg class="checkmark" viewBox="0 0 52 52">
+            <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+            <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+          </svg>
+        </div>
+        <h2 class="success-title">Details Submitted!</h2>
+        <p class="success-msg">Thank you! Your information has been successfully recorded in the NSBM Sports Council database. We appreciate your cooperation.</p>
+        <button class="success-btn" id="anotherBtn" onclick="resetForm()" aria-label="Submit another member's information">Submit Another Member</button>
+      </div>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer" role="contentinfo">
+      <p>© 2025 NSBM Green University · Sports Council · All Rights Reserved</p>
+      <p class="footer-sub">Pitipana, Homagama, Sri Lanka</p>
+    </footer>
+
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- Firebase SDK (modular v10) -->
+  <script type="module" src="app.js"></script>
+
+</body>
+</html>
