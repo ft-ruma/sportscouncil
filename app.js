@@ -53,7 +53,7 @@ const validators = {
   },
   batch: {
     validate: (v) => v.trim().length >= 2,
-    message:  "Please enter your batch year (e.g. 2022)."
+    message:  "Please enter your batch (e.g. 23.3)."
   },
   degree: {
     validate: (v) => v !== "",
@@ -72,10 +72,6 @@ const validators = {
   position: {
     validate: (v) => v.trim().length >= 3,
     message:  "Please enter your Sports Council position (at least 3 characters)."
-  },
-  address: {
-    validate: (v) => v.trim().length >= 10,
-    message:  "Please enter your full current address (at least 10 characters)."
   }
 };
 
@@ -105,7 +101,7 @@ function validateField(name, value) {
 
 // ─── VALIDATE ALL FIELDS ────────────────────────────────────
 function validateAll() {
-  const fields = ["fullName", "batch", "degree", "dateOfBirth", "position", "address"];
+  const fields = ["fullName", "batch", "degree", "dateOfBirth", "position"];
   let   allOk  = true;
 
   fields.forEach(name => {
@@ -119,7 +115,7 @@ function validateAll() {
 }
 
 // ─── REAL-TIME VALIDATION ON BLUR ──────────────────────────
-["fullName", "batch", "degree", "dateOfBirth", "position", "address"].forEach(name => {
+["fullName", "batch", "degree", "dateOfBirth", "position"].forEach(name => {
   // DOB uses hidden input — wire blur to dobDisplay instead
   const el = name === "dateOfBirth"
     ? document.getElementById("dobDisplay")
@@ -448,7 +444,6 @@ form.addEventListener("submit", async (e) => {
     degree:      document.getElementById("degree").value,
     dateOfBirth: document.getElementById("dateOfBirth").value,
     position:    document.getElementById("position").value,
-    address:     document.getElementById("address").value.trim(),
     submittedAt: serverTimestamp()
   };
 
@@ -460,7 +455,7 @@ form.addEventListener("submit", async (e) => {
     console.log("✅ Member registered with ID:", docRef.id);
 
     showSuccess();
-    showToast("🎉 Registration submitted successfully!", "success");
+    showToast("🎉 Details submitted successfully!", "success");
 
   } catch (error) {
     console.error("❌ Error saving to Firestore:", error);
@@ -485,7 +480,7 @@ form.addEventListener("submit", async (e) => {
 //      match /members/{docId} {
 //        // Anyone can submit (create), no one can read/edit publicly
 //        allow create: if request.resource.data.keys().hasAll([
-//          'fullName', 'batch', 'degree', 'dateOfBirth', 'position', 'address'
+//          'fullName', 'batch', 'degree', 'dateOfBirth', 'position'
 //        ])
 //        && request.resource.data.fullName is string
 //        && request.resource.data.fullName.size() >= 3
